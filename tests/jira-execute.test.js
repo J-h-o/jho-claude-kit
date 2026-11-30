@@ -82,6 +82,18 @@ test('runs a parallel wave in detached worktrees, then a one-task wave in place,
   assert.deepEqual(report.notStarted, []);
 });
 
+for (const repoRoot of ['C:\\work\\app', 'C:/work/app']) {
+  test(`builds parallel worktree paths under one drive letter for the Windows repoRoot ${repoRoot}`, async () => {
+    const { report, calls } = await run({ ...ARGS, repoRoot }, healthy());
+
+    assert.match(calls[0].prompt, /worktree add --detach C:\/work\/app-worktrees\/HER-1-task-1 HEAD/);
+    assert.match(calls[0].prompt, /worktree add --detach C:\/work\/app-worktrees\/HER-1-task-2 HEAD/);
+    assert.match(calls[1].prompt, /Your worktree path is C:\/work\/app-worktrees\/HER-1-task-1\./);
+    assert.deepEqual(report.worktrees, ['C:/work/app-worktrees/HER-1-task-1', 'C:/work/app-worktrees/HER-1-task-2']);
+    for (const dir of report.worktrees) assert.equal(dir.match(/[A-Za-z]:/g).length, 1);
+  });
+}
+
 test('the integrator cherry-picks only finished tasks, in plan order, from the wave base', async () => {
   const { calls } = await run(ARGS, healthy({ 'task 1': () => ({ ...done, status: 'blocked', blockedKind: 'spec' }) }));
 
