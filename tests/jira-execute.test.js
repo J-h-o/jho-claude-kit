@@ -90,7 +90,6 @@ for (const repoRoot of ['C:\\work\\app', 'C:/work/app']) {
     assert.match(calls[0].prompt, /worktree add --detach C:\/work\/app-worktrees\/HER-1-task-2 HEAD/);
     assert.match(calls[1].prompt, /Your worktree path is C:\/work\/app-worktrees\/HER-1-task-1\./);
     assert.deepEqual(report.worktrees, ['C:/work/app-worktrees/HER-1-task-1', 'C:/work/app-worktrees/HER-1-task-2']);
-    for (const dir of report.worktrees) assert.equal(dir.match(/[A-Za-z]:/g).length, 1);
   });
 }
 

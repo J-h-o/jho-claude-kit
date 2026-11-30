@@ -70,7 +70,7 @@ const REVIEW_SCHEMA = {
 }
 
 // Windows roots arrive backslashed; forward slashes work for git and the shell. A bare root (/ or C:/) keeps its slash.
-const repo = args.repoRoot.replace(/\\/g, '/').replace(/(?<=[^/:])\/+$/, '')
+const repo = args.repoRoot.replace(/\\/g, '/')
 const worktreeOf = task => {
   const slash = repo.lastIndexOf('/')
   return `${repo.slice(0, slash)}/${repo.slice(slash + 1)}-worktrees/${args.key}-task-${task.n}`
