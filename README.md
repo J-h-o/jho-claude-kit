@@ -23,7 +23,7 @@ node jho-claude-kit/install.js
 
 Use one method, not both. `node install.js --uninstall` removes exactly what the installer added. It backs up `settings.json` to `settings.json.bak` before every change. Requires Node 18 or later.
 
-Plugins need Claude Code 2.x; check with `claude --version`. To try the kit for one terminal session without installing anything, start `claude --plugin-dir <path to this clone>`. On Windows, the installer links folders as junctions, which need no Developer Mode or admin rights.
+Plugins need Claude Code 2.x; check with `claude --version`. The kit names models by alias (`opus`, `sonnet`, `haiku`), so it moves to new versions without a change here, but only as far as your Claude Code knows them: Opus 5.6 and Sonnet 5.6 need v2.1.354 or later. Run `claude update` to get it. To try the kit for one terminal session without installing anything, start `claude --plugin-dir <path to this clone>`. On Windows, the installer links folders as junctions, which need no Developer Mode or admin rights.
 
 ## Use
 
